@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Space Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1e9;
+            text-align: center;
+            padding: 40px 15px;
+        }
+        .container {
+            background: white;
+            max-width: 420px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        input, button {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #536b52;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Architecture Space Calculator</h1>
+        <p>Calculate the area of a room.</p>
+
+        <input type="number" id="length" placeholder="Length (feet)" min="0">
+        <input type="number" id="width" placeholder="Width (feet)" min="0">
+
+        <button onclick="calculateArea()">Calculate Area</button>
+
+        <p id="result">Your result will appear here.</p>
+    </div>
+
+    <script>
+        function calculateArea() {
+            const length = Number(document.getElementById("length").value);
+            const width = Number(document.getElementById("width").value);
+
+            if (length <= 0 || width <= 0) {
+                document.getElementById("result").textContent =
+                    "Please enter valid dimensions.";
+                return;
+            }
+
+            const area = length * width;
+
+            document.getElementById("result").textContent =
+                "Room Area: " + area.toFixed(2) + " square feet";
+        }
+    </script>
+</body>
+</html>
